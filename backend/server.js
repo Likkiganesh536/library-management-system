@@ -4,14 +4,23 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
+const bookRoutes = require("./routes/bookRoutes");
+const categoryRoutes = require("./routes/categoryRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
+
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Book routes
+app.use("/api/books", bookRoutes);
+
+// Category routes
+app.use("/api/categories", categoryRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
