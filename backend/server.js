@@ -6,13 +6,20 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const bookRoutes = require("./routes/bookRoutes");
 const categoryRoutes = require("./routes/categoryRoutes");
+const memberRoutes = require("./routes/memberRoutes");
+const issueRoutes = require("./routes/issueRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-
+// Member routes
+app.use("/api/members", memberRoutes);
+// Issue routes
+app.use("/api/issues", issueRoutes);
+// Dashboard routes
+app.use("/api/dashboard", dashboardRoutes);
 // Authentication routes
 app.use("/api/auth", authRoutes);
 

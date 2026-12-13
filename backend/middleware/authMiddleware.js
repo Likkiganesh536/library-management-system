@@ -47,5 +47,6 @@ exports.authorize = (...roles) => {
     }
 
     next();
+;
   };
 };
