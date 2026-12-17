@@ -1,0 +1,233 @@
+
+/* =====================================
+   LOGIN PAGE
+===================================== */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+
+  background:
+    radial-gradient(circle at top left, #dbeafe, transparent 40%),
+    linear-gradient(135deg, #eef2ff, #f8fafc, #e0e7ff);
+}
+
+/* =====================================
+   LOGIN CARD
+===================================== */
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 22px;
+  border: 1px solid #e2e8f0;
+
+  box-shadow:
+    0 20px 50px rgba(30, 64, 175, 0.12),
+    0 4px 12px rgba(15, 23, 42, 0.04);
+
+  animation: loginAppear 0.5s ease;
+}
+
+/* =====================================
+   LOGIN ICON
+===================================== */
+
+.login-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 22px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 38px;
+  background: linear-gradient(135deg, #dbeafe, #ede9fe);
+  border-radius: 20px;
+}
+
+/* =====================================
+   LOGIN HEADING
+===================================== */
+
+.login-card h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 750;
+  color: #172554;
+  margin-bottom: 10px;
+}
+
+.login-card > p {
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   FORM LABELS
+===================================== */
+
+.login-card label {
+  display: block;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 18px 0 9px;
+}
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.login-card input {
+  width: 100%;
+  padding: 15px 16px;
+
+  background: #f8fafc;
+  color: #1e293b;
+
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+
+  font-size: 14px;
+  outline: none;
+
+  transition: all 0.25s ease;
+}
+
+.login-card input::placeholder {
+  color: #94a3b8;
+}
+
+.login-card input:focus {
+  background: #ffffff;
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+}
+
+/* =====================================
+   LOGIN BUTTON
+===================================== */
+
+.login-card button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 28px;
+
+  background: linear-gradient(120deg, #2563eb, #6366f1);
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.login-card button:hover:not(:disabled) {
+  background: linear-gradient(120deg, #1d4ed8, #4f46e5);
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+}
+
+.login-card button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.login-card button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   LOGIN ERROR
+===================================== */
+
+.login-error {
+  color: #b91c1c;
+  background: #fef2f2;
+
+  border: 1px solid #fecaca;
+  border-radius: 9px;
+
+  padding: 13px;
+  margin-bottom: 18px;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   ANIMATION
+===================================== */
+
+@keyframes loginAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 768px) {
+  .login-card {
+    max-width: 420px;
+    padding: 32px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card {
+    padding: 26px 21px;
+    border-radius: 16px;
+  }
+
+  .login-card h1 {
+    font-size: 24px;
+  }
+
+  .login-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 32px;
+  }
+
+  .login-card input {
+    padding: 13px;
+  }
+
+  .login-card button {
+    padding: 14px;
+  }
+}

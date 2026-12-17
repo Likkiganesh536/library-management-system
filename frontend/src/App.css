@@ -1,3 +1,5 @@
+
+/* Global styles */
 * {
   margin: 0;
   padding: 0;
@@ -6,58 +8,21 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f1f5f9;
-}
-
-.app {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-h1 {
+  background: #f4f6fb;
   color: #1e293b;
-  margin-bottom: 12px;
-  text-align: center;
 }
 
-.subtitle {
-  color: #64748b;
-  margin-bottom: 30px;
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
-.status-card {
-  background: white;
-  padding: 35px;
-  border-radius: 12px;
-  text-align: center;
-  width: 100%;
-  max-width: 400px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+button {
+  cursor: pointer;
 }
 
-.status-card h2 {
-  margin-bottom: 20px;
-}
-
-.status-card p {
-  margin-bottom: 15px;
-}
-
-.success {
-  color: green;
-  font-weight: bold;
-}
-
-.error {
-  color: red;
-  font-weight: bold;
-}
-
-.footer {
-  margin-top: 25px;
-  color: #64748b;
+a {
+  text-decoration: none;
 }
