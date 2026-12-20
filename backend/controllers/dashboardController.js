@@ -40,10 +40,11 @@ exports.getDashboardStats = async (req, res) => {
       ]),
 
       Issue.aggregate([
+        { $match: { finePaid: false } },
         {
           $group: {
             _id: null,
-            totalFine: { $sum: "$fine" }
+            totalFine: { $sum: "$fineAmount" }
           }
         }
       ])

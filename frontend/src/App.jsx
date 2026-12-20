@@ -4,6 +4,7 @@ import axios from "axios";
 
 import Login from "./Login/Login.jsx";
 import Dashboard from "./Dashbord/Dashbord.jsx";
+import MemberDashboard from "./Member/MemberDashboard.jsx";
 
 import "./App.css"
 
@@ -24,8 +25,6 @@ function App() {
   useEffect(() => {
 
     if (!user) {
-      setStats(null);
-      setLoading(false);
       return;
     }
 
@@ -36,7 +35,7 @@ function App() {
         const token = localStorage.getItem("token");
 
         const response = await axios.get(
-          `${API_URL}/api/dashboard/stats`,
+          `${API_URL}/api/reports/dashboard`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -74,6 +73,14 @@ function App() {
 
   if (!user) {
     return <Login onLogin={setUser} />;
+  }
+  if (user.role === "member") {
+    return (
+      <div>
+        <button className="member-logout" onClick={handleLogout}>Logout</button>
+        <MemberDashboard user={user} />
+      </div>
+    );
   }
 
   return (

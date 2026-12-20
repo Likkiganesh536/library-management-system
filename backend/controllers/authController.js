@@ -19,13 +19,20 @@ const generateToken = (user) => {
 // MEMBER REGISTRATION
 exports.register = async (req, res) => {
   try {
-    const { name, email, password, memberId, phone } = req.body;
+    const name = typeof req.body.name === "string" ? req.body.name.trim() : "";
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body.password === "string" ? req.body.password : "";
+    const memberId = typeof req.body.memberId === "string" ? req.body.memberId.trim() : "";
+    const phone = typeof req.body.phone === "string" ? req.body.phone.trim() : "";
 
     // Check required fields
     if (!name || !email || !password || !memberId) {
       return res.status(400).json({
         message: "Please provide all required fields"
       });
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ message: "Please provide a valid email address" });
     }
 
     if (password.length < 8) {
@@ -35,22 +42,10 @@ exports.register = async (req, res) => {
     }
 
     // Check existing email
-    const existingUser = await User.findOne({
-      email: email.toLowerCase()
-    });
-
+    const existingUser = await User.findOne({ $or: [{ email }, { memberId }] });
     if (existingUser) {
       return res.status(409).json({
-        message: "Email already registered"
-      });
-    }
-
-    // Check existing member ID
-    const existingMember = await User.findOne({ memberId });
-
-    if (existingMember) {
-      return res.status(409).json({
-        message: "Member ID already registered"
+        message: existingUser.email === email ? "Email already registered" : "Member ID already registered"
       });
     }
 
@@ -85,6 +80,12 @@ exports.register = async (req, res) => {
   } catch (error) {
     console.error("Registration error:", error);
 
+    if (error.code === 11000) {
+      return res.status(409).json({
+        message: error.keyPattern?.email ? "Email already registered" : "Member ID already registered"
+      });
+    }
+
     res.status(500).json({
       message: "Registration failed"
     });
@@ -94,7 +95,8 @@ exports.register = async (req, res) => {
 // USER LOGIN
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body.password === "string" ? req.body.password : "";
 
     if (!email || !password) {
       return res.status(400).json({
@@ -103,9 +105,7 @@ exports.login = async (req, res) => {
     }
 
     // Find user and include password hash
-    const user = await User.findOne({
-      email: email.toLowerCase()
-    }).select("+password");
+    const user = await User.findOne({ email }).select("+password");
 
     if (!user) {
       return res.status(401).json({

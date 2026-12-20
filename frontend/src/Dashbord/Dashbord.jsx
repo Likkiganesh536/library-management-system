@@ -1,9 +1,14 @@
 
+import { useState } from "react";
 import Books from "../Books/Books.jsx";
 import Members from "../Members/Members.jsx";
+import Circulation from "../Circulation/Circulation.jsx";
+import Settings from "../Settings/Settings.jsx";
+import Reports from "../Reports/Reports.jsx";
 import "./Dashbord.css";
 
 function Dashboard({ user, stats, loading, message, onLogout }) {
+  const [activeSection, setActiveSection] = useState("dashboard");
 
   const cards = stats
     ? [
@@ -24,12 +29,16 @@ function Dashboard({ user, stats, loading, message, onLogout }) {
         <h2>📚 My Library</h2>
 
         <nav>
-          <a className="active" href="#dashboard">Dashboard</a>
-          <a href="#books">Books</a>
-          <a href="#members">Members</a>
-          <a href="#issues">Issue & Return</a>
-          <a href="#fines">Fine Management</a>
-          <a href="#reports">Reports</a>
+          {[
+            ["dashboard", "Dashboard"],
+            ["books", "Books"],
+            ["members", "Members"],
+            ["circulation", "Issue & Return"],
+            ["reports", "Reports"],
+            ...(user?.role === "admin" ? [["settings", "Settings"]] : [])
+          ].map(([id, label]) => (
+            <button key={id} className={activeSection === id ? "active" : ""} onClick={() => setActiveSection(id)}>{label}</button>
+          ))}
         </nav>
 
         <p className="sidebar-footer">
@@ -57,7 +66,14 @@ function Dashboard({ user, stats, loading, message, onLogout }) {
           </div>
         </header>
 
-        {/* Welcome Card */}
+        {activeSection === "books" && <Books />}
+        {activeSection === "members" && <Members />}
+        {activeSection === "circulation" && <Circulation />}
+        {activeSection === "reports" && <Reports />}
+        {activeSection === "settings" && user?.role === "admin" && <Settings />}
+
+        {activeSection === "dashboard" && (
+        <>
         <section className="welcome-card">
           <div>
             <h2>Welcome Back! 👋</h2>
@@ -66,15 +82,6 @@ function Dashboard({ user, stats, loading, message, onLogout }) {
             </p>
           </div>
           <span>📚</span>
-        </section>
-
-        {/* Books Management */}
-        <section id="books">
-          <Books />
-        </section>
-        {/* Members Management */}
-        <section id="members">
-        <Members />
         </section>
 
         {/* Statistics */}
@@ -126,14 +133,15 @@ function Dashboard({ user, stats, loading, message, onLogout }) {
 
               <div className="summary-row">
                 <span>Returned Records</span>
-                <strong>{stats.returnedBooks}</strong>
+                <strong>{stats.returnedBooks || 0}</strong>
               </div>
             </>
           ) : (
             <p>Statistics will appear after successful login.</p>
           )}
         </section>
-
+        </>
+        )}
         <footer className="footer">
           © 2026 Library Management System | Built with MERN Stack
         </footer>

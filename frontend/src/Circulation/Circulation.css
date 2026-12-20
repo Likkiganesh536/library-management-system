@@ -1,0 +1,15 @@
+.circulation-page { margin: 30px auto; }
+.circulation-page h1 { color:#172554; margin-bottom:20px; }
+.circulation-message { margin-bottom:16px; padding:12px 16px; border-radius:8px; background:#eff6ff; color:#1d4ed8; }
+.issue-form,.issue-table-card { background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:24px; margin-bottom:24px; }
+.issue-form { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.issue-form h2 { grid-column:1/-1; color:#172554; }
+.issue-form select,.issue-form input { padding:12px; border:1px solid #cbd5e1; border-radius:8px; background:#f8fafc; }
+.issue-form button,.issue-table-card button { padding:11px 16px; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:600; margin-right:6px; }
+.issue-table-wrapper { overflow-x:auto; }
+.issue-table-card table { width:100%; border-collapse:collapse; min-width:700px; }
+.issue-table-card th,.issue-table-card td { padding:13px; border-bottom:1px solid #e2e8f0; text-align:left; }
+.issue-status { padding:5px 9px; border-radius:20px; text-transform:capitalize; background:#dbeafe; }
+.issue-status.returned { background:#dcfce7; }
+.issue-status.overdue { background:#fee2e2; }
+@media(max-width:800px){.issue-form{grid-template-columns:1fr}}

@@ -47,6 +47,27 @@
   transition: 0.25s ease;
 }
 
+.sidebar nav button {
+  color: #cbd5e1;
+  background: transparent;
+  border: none;
+  text-align: left;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.sidebar nav button:hover,
+.sidebar nav button.active {
+  background: #3b82f6;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
 .sidebar nav a:hover,
 .sidebar nav a.active {
   background: #3b82f6;

@@ -32,15 +32,17 @@ const issueSchema = new mongoose.Schema(
 
     status: {
       type: String,
-      enum: ["issued", "returned"],
+      enum: ["issued", "returned", "overdue"],
       default: "issued"
     },
-
-    fine: {
+    renewCount: { type: Number, default: 0, min: 0, max: 1 },
+    fineAmount: {
       type: Number,
       default: 0,
       min: 0
-    }
+    },
+    finePaid: { type: Boolean, default: false },
+    issuedBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" }
   },
   {
     timestamps: true
