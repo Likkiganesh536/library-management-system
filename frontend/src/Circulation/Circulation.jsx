@@ -2,13 +2,22 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./Circulation.css";
 
+const getDateInputValue = (daysFromNow) => {
+  const date = new Date();
+  date.setDate(date.getDate() + daysFromNow);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
+
 function Circulation() {
   const API_URL = import.meta.env.VITE_API_URL;
   const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` };
   const [issues, setIssues] = useState([]);
   const [members, setMembers] = useState([]);
   const [books, setBooks] = useState([]);
-  const [form, setForm] = useState({ memberId: "", bookId: "", dueDate: "" });
+  const [form, setForm] = useState({ memberId: "", bookId: "", dueDate: getDateInputValue(14) });
   const [message, setMessage] = useState("");
 
   const load = async () => {
@@ -30,7 +39,7 @@ function Circulation() {
     try {
       await axios.post(`${API_URL}/api/issues`, form, { headers });
       setMessage("Book issued successfully");
-      setForm({ memberId: "", bookId: "", dueDate: "" });
+      setForm({ memberId: "", bookId: "", dueDate: getDateInputValue(14) });
       await load();
     } catch (error) {
       setMessage(error.response?.data?.message || "Issue failed");
@@ -61,7 +70,7 @@ function Circulation() {
           <option value="">Select available book</option>
           {books.filter((book) => book.availableCopies > 0).map((book) => <option key={book._id} value={book._id}>{book.title} ({book.availableCopies} available)</option>)}
         </select>
-        <input type="date" value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} />
+        <input type="date" min={getDateInputValue(1)} value={form.dueDate} onChange={(e) => setForm({ ...form, dueDate: e.target.value })} required />
         <button type="submit">Issue Book</button>
       </form>
 

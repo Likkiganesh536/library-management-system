@@ -24,7 +24,7 @@ function App() {
 
   useEffect(() => {
 
-    if (!user) {
+    if (!user || user.role === "member") {
       return;
     }
 

@@ -107,9 +107,12 @@
 }
 
 .topbar h1 {
-  font-size: 28px;
+  font-size: 20px;
   color: #172554;
   margin-bottom: 7px;
+  font-weight: 700;
+  text-transform: capitalize;
+
 }
 
 .topbar p {

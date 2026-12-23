@@ -49,11 +49,15 @@ function Reports() {
       {message && <p className="reports-message">{message}</p>}
       <div className="reports-table-card">
         {type === "overdue" ? (
-          <table><thead><tr><th>Member</th><th>Book</th><th>Due Date</th></tr></thead><tbody>{items.map((item) => <tr key={item._id}><td>{item.member?.name}</td><td>{item.book?.title}</td><td>{new Date(item.dueDate).toLocaleDateString()}</td></tr>)}</tbody></table>
+          <table><thead><tr><th>Member</th><th>Book</th><th>Due Date</th></tr></thead><tbody>{items.map((item, index) => <tr key={item._id ?? index}><td>{item.member?.name}</td><td>{item.book?.title}</td><td>{new Date(item.dueDate).toLocaleDateString()}</td></tr>)}</tbody></table>
         ) : type === "popular-books" ? (
-          <table><thead><tr><th>Book</th><th>Author</th><th>Issues</th></tr></thead><tbody>{items.map((item) => <tr key={item.bookId}><td>{item.title}</td><td>{item.author}</td><td>{item.issueCount}</td></tr>)}</tbody></table>
+          <table><thead><tr><th>Book</th><th>Author</th><th>Issues</th></tr></thead><tbody>{items.map((item, index) => <tr key={item.bookId ?? index}><td>{item.title}</td><td>{item.author}</td><td>{item.issueCount}</td></tr>)}</tbody></table>
         ) : (
-          <table><thead><tr><th>Year</th><th>Month</th><th>Issues</th></tr></thead><tbody>{items.map((item) => <tr key={`${item._id.year}-${item._id.month}`}><td>{item._id.year}</td><td>{item._id.month}</td><td>{item.count}</td></tr>)}</tbody></table>
+          <table><thead><tr><th>Year</th><th>Month</th><th>Issues</th></tr></thead><tbody>{items.map((item, index) => {
+            const year = item._id?.year;
+            const month = item._id?.month;
+            return <tr key={year != null && month != null ? `${year}-${month}` : index}><td>{year ?? ""}</td><td>{month ?? ""}</td><td>{item.count}</td></tr>;
+          })}</tbody></table>
         )}
       </div>
     </div>
